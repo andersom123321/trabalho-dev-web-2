@@ -1,0 +1,144 @@
+### Blog Acadêmico - API Requests
+
+### ============================================
+### USUÁRIOS
+### ============================================
+
+### Criar usuário
+POST http://localhost:3000/api/users/createUser
+Content-Type: application/json
+
+{
+  "nome": "João",
+  "sobrenome": "Silva",
+  "email": "joao@examnbnple.com",
+  "senha": "senha123",
+  "biografia": "Desenvolvedor apaixonado por tecnologia",
+  "avatar_base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+}
+
+### Atualizar usuário
+POST http://localhost:3000/api/users/updateUser
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "João",
+  "sobrenome": "Silva Santos",
+  "email": "joao.novo@example.com",
+  "biografia": "Desenvolvedor sênior apaixonado por tecnologia",
+  "avatar_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/8A"
+}
+
+### Buscar usuário por ID
+GET http://localhost:3000/api/users/getUserById?id=1
+
+### Validar credenciais
+POST http://localhost:3000/api/users/validateCredentials
+Content-Type: application/json
+
+{
+  "email": "joao.novo@example.com",
+  "senha": "senha123"
+}
+
+### Listar todos os usuários
+GET http://localhost:3000/api/users
+
+### ============================================
+### POSTS
+### ============================================
+
+### Criar post
+POST http://localhost:3000/api/posts/createPost
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "titulo": "Introdução ao Node.js",
+  "corpo": "Node.js é uma plataforma de desenvolvimento que permite executar JavaScript no servidor. É amplamente utilizado para criar aplicações web escaláveis e eficientes."
+}
+
+### Atualizar post
+POST http://localhost:3000/api/posts/updatePost
+Content-Type: application/json
+
+{
+  "id": 1,
+  "titulo": "Introdução ao Node.js - Guia Completo",
+  "corpo": "Node.js é uma plataforma de desenvolvimento que permite executar JavaScript no servidor. É amplamente utilizado para criar aplicações web escaláveis e eficientes. Neste guia completo, vamos explorar todos os conceitos fundamentais."
+}
+
+### Buscar post por ID
+GET http://localhost:3000/api/posts/getPostById?id=3&user_id=1
+
+### Listar todos os posts
+GET http://localhost:3000/api/posts/getAllPosts?user_id=1
+
+### Listar posts por usuário
+GET http://localhost:3000/api/posts/getAllPostsByUserId?user_id=1
+
+### Buscar posts por título
+GET http://localhost:3000/api/posts/getPostByTitle?title=Node&user_id=1
+
+### Deletar post
+POST http://localhost:3000/api/posts/deletePost
+Content-Type: application/json
+
+{
+  "id": 1
+}
+
+### Atualizar likes (curtir/descurtir)
+POST http://localhost:3000/api/posts/updatelikes
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "post_id": 2
+}
+
+### ============================================
+### HEALTH CHECK
+### ============================================
+
+### Verificar status da API
+GET http://localhost:3000/health
+
+### ============================================
+### EXEMPLOS DE TESTE COM DADOS DIFERENTES
+### ============================================
+
+### Criar segundo usuário
+POST http://localhost:3000/api/users/createUser
+Content-Type: application/json
+
+{
+  "nome": "Maria",
+  "sobrenome": "Santos",
+  "email": "maria@example.com",
+  "senha": "senha456",
+  "biografia": "Designer UX/UI apaixonada por criar experiências incríveis"
+}
+
+### Criar post do segundo usuário
+POST http://localhost:3000/api/posts/createPost
+Content-Type: application/json
+
+{
+  "user_id": 2,
+  "titulo": "Design Thinking na Prática",
+  "corpo": "Design Thinking é uma metodologia que coloca o usuário no centro do processo de desenvolvimento de produtos e serviços. Vamos explorar como aplicar na prática."
+}
+
+### Curtir post do primeiro usuário (como segundo usuário)
+POST http://localhost:3000/api/posts/updatelikes
+Content-Type: application/json
+
+{
+  "user_id": 2,
+  "post_id": 1
+}
+
+### Buscar post com likes
+GET http://localhost:3000/api/posts/getPostById?id=1&user_id=2
